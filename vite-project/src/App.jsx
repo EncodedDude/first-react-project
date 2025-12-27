@@ -1,39 +1,23 @@
+import { createElement } from "react";
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
+import { createImgHolder } from "./components/imgHolder";
+import { createTitleHolder } from "./components/titleHolder";
+import { createCardHolder } from "./components/cardHolder";
+import { createDocsHolder } from "./components/docsHolder";
+import { createYearHolder } from "./components/yearHolder";
 
 function App() {
 	const [count, setCount] = useState(0);
 
-	return (
-		<> {/* Начинается декларативный стиль, весь вывод сожержимого это декларативный стиль, так как мы описываем  структуру */}
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img
-						src={reactLogo}
-						className="logo react"
-						alt="React logo"
-					/>
-				</a>
-			</div>
-			<h1>Vite + React</h1>
-			<div className="card">
-				<button onClick={() => setCount((count) => count + 1)}> {/* Императивный стиль, так как мы явно указываем логику, по которой изменяется значение */}
-					count is {count}
-				</button>
-				<p>
-					Edit <code>src/App.jsx</code> and save to test HMR
-				</p>
-			</div>
-			<p className="read-the-docs">
-				Click on the Vite and React logos to learn more
-			</p>
-			<div className="current-year">{new Date().getFullYear()}</div>
-		</>
+	return createElement(
+		"div",
+		null,
+		createImgHolder(),
+		createTitleHolder(),
+		createCardHolder(count, setCount),
+		createDocsHolder(),
+		createYearHolder()
 	);
 }
 
